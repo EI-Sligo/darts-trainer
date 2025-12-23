@@ -1,0 +1,190 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Darts Trainer Pro</title>
+    
+    <link rel="stylesheet" href="css/main.css">
+    <link rel="stylesheet" href="css/layout.css">
+    <link rel="stylesheet" href="css/controls.css">
+    
+    <link rel="manifest" href="manifest.json">
+    <meta name="theme-color" content="#1a1a1a">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+</head>
+<body>
+
+    <div class="app-container">
+        <div id="menu-view">
+            <header class="menu-header">
+                <h1>DARTS<br><span class="highlight">PRO</span></h1>
+                <p>Select a Drill</p>
+            </header>
+            <nav class="menu-grid">
+                <button class="menu-card" onclick="window.app.loadGame('bobs27')">
+                    <div class="card-icon">🎯</div>
+                    <div><div class="card-title">Bob's 27</div><div class="card-desc">Practice Doubles</div></div>
+                </button>
+                <button class="menu-card" onclick="window.app.loadGame('x01')">
+                    <div class="card-icon">⚡</div>
+                    <div><div class="card-title">X01 Match</div><div class="card-desc">301 / 501 Scoring</div></div>
+                </button>
+                <button class="menu-card" onclick="window.app.loadGame('routine')">
+                    <div class="card-icon">💪</div>
+                    <div><div class="card-title">Pro Routine</div><div class="card-desc">Warmup + Drills + 501</div></div>
+                </button>
+                <button class="menu-card" onclick="window.app.loadStats()">
+                    <div class="card-icon">📊</div>
+                    <div><div class="card-title">Stats</div><div class="card-desc">View Career History</div></div>
+                </button>
+            </nav>
+        </div>
+
+        <div id="routine-view" class="hidden">
+            <header class="game-header">
+                <div class="header-row">
+                    <button class="icon-btn" onclick="window.app.goHome()">←</button>
+                    <span>DAILY DRILL</span>
+                    <button class="icon-btn" onclick="window.routine.skip()" style="color:var(--accent-green); border-color:var(--accent-green); font-weight:bold;">>></button>
+                </div>
+                <div class="target-display">
+                    <div class="label" id="routine-title">WARM UP</div>
+                    <div class="target-number" id="routine-timer">--</div>
+                </div>
+            </header>
+
+            <section class="score-board">
+                <div class="instruction" id="routine-instruction" style="margin-bottom:20px; font-size:1.2rem; color:#888;"></div>
+                <div class="score-value" id="routine-counter-display" style="font-size:3rem;"></div>
+            </section>
+
+            <footer class="controls-area">
+                <div id="routine-action-area" style="width:100%; display:flex; flex-direction:column; gap:10px;"></div>
+                <button id="routine-next-btn" class="action-enter full-width hidden" onclick="window.routine.next()" style="margin-top:20px; background: #00e676; color:black;">
+                    NEXT DRILL
+                </button>
+            </footer>
+        </div>
+
+        <div id="game-view" class="hidden">
+            <header class="game-header">
+                <div class="header-row">
+                    <button id="back-btn" class="icon-btn">←</button>
+                    <span id="game-title">Bob's 27</span>
+                    <button id="reset-btn" class="icon-btn">↻</button>
+                </div>
+                <div class="target-display">
+                    <div class="label">AIM FOR DOUBLE</div>
+                    <div class="target-number" id="current-target">1</div>
+                </div>
+            </header>
+            <section class="score-board">
+                <div class="score-label">CURRENT SCORE</div>
+                <div class="score-value" id="player-score">27</div>
+                <div class="high-score-label">High Score: <span id="high-score">0</span></div>
+            </section>
+            <footer class="controls-area">
+                <div class="instruction"><span class="mobile-hint">Tap buttons below</span><span class="desktop-hint">Type 0-3 or Spacebar</span></div>
+                <div class="keypad">
+                    <button class="key btn-miss" data-value="0">MISS (0)</button>
+                    <button class="key btn-hit" data-value="1">HIT x1</button>
+                    <button class="key btn-hit" data-value="2">HIT x2</button>
+                    <button class="key btn-hit" data-value="3">HIT x3</button>
+                </div>
+                <div class="undo-row"><button id="undo-btn" class="btn-text">Undo Last (Ctrl+Z)</button></div>
+            </footer>
+        </div>
+
+        <div id="x01-view" class="hidden">
+            <header class="game-header">
+                <div class="header-row">
+                    <button class="icon-btn back-btn-x01">←</button>
+                    <span id="x01-title">501</span>
+                    <button class="icon-btn reset-btn-x01">↻</button>
+                </div>
+                
+                <div class="split-scoreboard">
+                    <div class="player-side active-turn">
+                        <div class="sb-label">YOU</div>
+                        <div class="sb-score" id="x01-score">501</div>
+                        <div class="sb-legs" id="player-legs">Sets: 0</div>
+                    </div>
+                    <div class="vs-divider">VS</div>
+                    <div class="cpu-side">
+                        <div class="sb-label">CPU <span id="cpu-level-display"></span></div>
+                        <div class="sb-score" id="cpu-score">501</div>
+                        <div class="sb-legs" id="cpu-legs">Sets: 0</div>
+                    </div>
+                </div>
+            </header>
+
+            <section class="score-board x01-board-area">
+                <button onclick="window.app.toggleInput()" style="margin-bottom:10px; background:#333; color:white; border:none; padding:5px 10px; border-radius:5px;">Toggle Input</button>
+
+                <div class="game-status-msg" id="game-status">Your Throw</div>
+                <div class="checkout-hint" id="checkout-guide">...</div>
+                <div class="score-input-display"><span id="input-display">_</span></div>
+            </section>
+
+            <footer class="controls-area">
+                <div class="numpad">
+                    <button class="num-key" data-key="1">1</button><button class="num-key" data-key="2">2</button><button class="num-key" data-key="3">3</button>
+                    <button class="num-key" data-key="4">4</button><button class="num-key" data-key="5">5</button><button class="num-key" data-key="6">6</button>
+                    <button class="num-key" data-key="7">7</button><button class="num-key" data-key="8">8</button><button class="num-key" data-key="9">9</button>
+                    <button class="num-key action-del" data-key="del">⌫</button><button class="num-key" data-key="0">0</button><button class="num-key action-enter" data-key="enter">OK</button>
+                </div>
+                <div id="board-input-area" class="hidden" style="width:300px; height:300px; margin:0 auto;"></div>
+            </footer>
+        </div>
+
+        <div id="stats-view" class="hidden">
+            <header class="game-header">
+                <div class="header-row">
+                    <button class="icon-btn" onclick="window.app.goHome()">←</button>
+                    <span>CAREER</span>
+                    <div style="width:30px"></div>
+                </div>
+            </header>
+            <div id="stats-content" style="padding:20px; text-align:center;"></div>
+        </div>
+
+        <div id="settings-modal" class="modal hidden">
+            <div class="modal-content">
+                <h2>Match Setup</h2>
+                <div class="setting-group">
+                    <label>Starting Score</label>
+                    <div class="toggle-row">
+                        <button class="toggle-btn" onclick="window.app.setScore(301, this)">301</button>
+                        <button class="toggle-btn active" onclick="window.app.setScore(501, this)">501</button>
+                    </div>
+                </div>
+                <div class="setting-group">
+                    <label>Opponent Level</label>
+                    <div class="slider-container">
+                        <input type="range" min="0" max="10" value="0" class="slider" id="bot-slider" oninput="window.app.updateBotLabel(this.value)">
+                        <div class="slider-label" id="bot-slider-label">Solo Practice</div>
+                    </div>
+                </div>
+                <button class="action-enter full-width" onclick="window.app.startGame()">START MATCH</button>
+                <button class="btn-text" onclick="window.app.closeSettings()" style="margin-top:10px;">Cancel</button>
+            </div>
+        </div>
+
+        <div id="summary-modal" class="modal hidden">
+            <div class="modal-content">
+                <h2>MATCH STATS</h2>
+                <div class="stat-grid">
+                    <div class="stat-box"><span class="stat-label">Average</span><span class="stat-value" id="stat-avg">0.00</span></div>
+                    <div class="stat-box"><span class="stat-label">Darts</span><span class="stat-value" id="stat-darts">0</span></div>
+                    <div class="stat-box"><span class="stat-label">Highest</span><span class="stat-value" id="stat-high">0</span></div>
+                </div>
+                <button class="action-enter full-width" onclick="window.app.goHome()">MAIN MENU</button>
+            </div>
+        </div>
+    </div> 
+
+    <script type="module" src="js/app.js"></script>
+    <script>if ('serviceWorker' in navigator) navigator.serviceWorker.register('sw.js');</script>
+</body>
+</html>

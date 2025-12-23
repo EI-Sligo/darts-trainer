@@ -1,0 +1,30 @@
+/* Cards & Buttons */
+.menu-card { background: var(--card-bg); border: 1px solid #333; border-radius: 15px; padding: 20px; text-align: left; cursor: pointer; display: flex; align-items: center; transition: transform 0.1s; color: white; }
+.menu-card:active { transform: scale(0.98); background: #252525; }
+.card-icon { font-size: 2rem; margin-right: 20px; }
+.menu-card.disabled { opacity: 0.5; pointer-events: none; }
+
+.icon-btn { background: none; border: 1px solid #555; color: #fff; border-radius: 50%; width: 30px; height: 30px; cursor: pointer; display: flex; align-items: center; justify-content: center; }
+
+/* Inputs */
+.score-input-display { font-size: 3rem; font-weight: bold; color: var(--accent-green); min-height: 60px; margin-top: 10px; border-bottom: 2px solid #333; width: 150px; text-align: center; }
+
+/* Keypads */
+.controls-area { flex: 0 0 35%; padding: 20px; background-color: #1a1a1a; display: flex; flex-direction: column; justify-content: flex-end; }
+.keypad { display: grid; grid-template-columns: 1fr 1fr 1fr 1fr; gap: 10px; height: 80px; }
+.numpad { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 10px; height: 240px; }
+
+.key, .num-key { border: none; border-radius: 12px; font-size: 1.1rem; font-weight: bold; touch-action: manipulation; cursor: pointer; transition: transform 0.1s; }
+.key:active, .num-key:active { transform: scale(0.95); background-color: #555; }
+
+.btn-miss, .action-del { background-color: var(--accent-red); color: white; }
+.btn-hit, .num-key { background-color: #333; color: white; }
+.action-enter { background-color: var(--accent-green); color: #000; }
+
+.toggle-row { display: flex; gap: 10px; margin: 15px 0 25px 0; }
+.toggle-btn { flex: 1; padding: 15px; border: 1px solid #444; background: transparent; color: #888; border-radius: 10px; font-weight: bold; cursor: pointer; }
+.toggle-btn.active { background: var(--accent-green); color: #000; border-color: var(--accent-green); }
+.full-width { width: 100%; padding: 15px; font-size: 1.1rem; border-radius: 10px; border: none; cursor: pointer; font-weight: bold; }
+
+.desktop-hint { display: none; } .mobile-hint { display: inline; }
+@media (min-width: 768px) { .mobile-hint { display: none; } .desktop-hint { display: inline; } }

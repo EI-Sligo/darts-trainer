@@ -1,0 +1,58 @@
+.app-container { width: 100%; height: 100%; display: flex; flex-direction: column; position: relative; }
+
+/* Headers */
+.game-header, .menu-header { display: flex; flex-direction: column; align-items: center; justify-content: center; }
+.game-header { flex: 0 0 25%; border-bottom: 1px solid #333; background-color: var(--bg-color); }
+.menu-header { margin-top: 40px; margin-bottom: 40px; text-align: center; }
+.menu-header h1 { font-size: 3rem; margin: 0; line-height: 1; letter-spacing: -2px; }
+
+.header-row { width: 100%; display: flex; justify-content: space-between; padding: 15px 20px; font-size: 0.9rem; color: #888; }
+
+/* Menu Grid */
+#menu-view { flex: 1; display: flex; flex-direction: column; padding: 30px; align-items: center; }
+.menu-grid { width: 100%; max-width: 400px; display: grid; grid-template-columns: 1fr; gap: 15px; }
+
+/* Scoreboards */
+.score-board { flex: 1; display: flex; flex-direction: column; justify-content: center; align-items: center; background-color: var(--card-bg); }
+.score-value { font-size: 6rem; font-weight: bold; }
+.target-number { font-size: 4rem; font-weight: 800; color: var(--accent-green); text-shadow: 0 0 10px rgba(0, 230, 118, 0.3); }
+
+/* Modals */
+.modal { position: absolute; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0,0,0,0.85); display: flex; justify-content: center; align-items: center; z-index: 100; backdrop-filter: blur(5px); }
+.modal-content { background: #1e1e1e; padding: 30px; border-radius: 20px; width: 90%; max-width: 350px; text-align: center; border: 1px solid #333; box-shadow: 0 10px 40px rgba(0,0,0,0.5); }
+.stat-grid { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 10px; margin-bottom: 25px; }
+.stat-box { background: #111; padding: 10px; border-radius: 10px; }
+.stat-value { font-size: 1.2rem; font-weight: bold; color: white; }
+
+/* Desktop Mode */
+@media (min-width: 768px) {
+    body { justify-content: center; align-items: center; background-color: #000; background-image: linear-gradient(45deg, #111 25%, transparent 25%, transparent 75%, #111 75%, #111), linear-gradient(45deg, #111 25%, transparent 25%, transparent 75%, #111 75%, #111); background-size: 20px 20px; background-position: 0 0, 10px 10px; }
+    .app-container { width: 100%; max-width: 400px; height: 90vh; max-height: 850px; border: 2px solid #333; border-radius: 20px; overflow: hidden; box-shadow: 0 0 50px rgba(0, 230, 118, 0.15); background: #121212; }
+
+}
+/* Split Scoreboard */
+.split-scoreboard {
+    display: flex; width: 100%; padding: 10px 0;
+    align-items: center; justify-content: space-around;
+    background: #111; border-bottom: 1px solid #222;
+}
+.player-side, .cpu-side { text-align: center; width: 40%; opacity: 0.5; transition: 0.3s; }
+.active-turn { opacity: 1; transform: scale(1.05); }
+.active-turn .sb-score { color: var(--accent-green); text-shadow: 0 0 15px rgba(0, 230, 118, 0.4); }
+
+.sb-label { font-size: 0.8rem; color: #888; text-transform: uppercase; letter-spacing: 1px; }
+.sb-score { font-size: 3.5rem; font-weight: 800; line-height: 1; }
+.sb-legs { font-size: 0.8rem; color: #555; margin-top: 5px; }
+
+.vs-divider { color: #333; font-weight: bold; font-style: italic; }
+
+.game-status-msg {
+    color: #fff; background: #222; padding: 5px 15px; border-radius: 20px;
+    font-size: 0.8rem; margin-bottom: 10px; opacity: 0.8;
+}
+
+/* Slider in Settings */
+.slider-container { margin: 15px 0 25px 0; }
+.slider { width: 100%; height: 10px; background: #333; border-radius: 5px; outline: none; -webkit-appearance: none; }
+.slider::-webkit-slider-thumb { -webkit-appearance: none; width: 25px; height: 25px; background: var(--accent-green); border-radius: 50%; cursor: pointer; }
+.slider-label { margin-top: 10px; font-weight: bold; color: var(--accent-green); }
